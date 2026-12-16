@@ -1,0 +1,24 @@
+double[] y = new double[12];
+double sum = 0;
+for (int i = 0; i < y.Length; i++)
+{
+    int k = i + 1;
+    y[i] = k * k - 2 * k + 19.3 * Math.Cos(k);
+    sum += y[i];
+    Console.Write($"{y[i]:F2} ");
+}
+Console.WriteLine();
+double avg = sum / y.Length;
+Console.WriteLine($"Среднее арифметическое: {avg:F2}");
+
+double[] y2 = new double[12];
+int j = 0;
+for (int i = 0; i < y.Length; i++)
+    if (y[i] < avg) y2[j++] = y[i];
+for (int i = 0; i < y.Length; i++)
+    if (y[i] >= avg) y2[j++] = y[i];
+
+Console.WriteLine("Новый массив:");
+for (int i = 0; i < y2.Length; i++)
+    Console.Write($"{y2[i]:F2} ");
+Console.WriteLine();
