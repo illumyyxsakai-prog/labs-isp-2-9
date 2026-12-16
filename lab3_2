@@ -1,0 +1,23 @@
+try
+{
+    Console.Write("Введите x: ");
+    double x = double.Parse(Console.ReadLine());
+    double W = 0;
+    for (int i = 1; i <= 9; i++)
+    {
+        if (i == 3) continue;
+        double term = Math.Pow(7 - x, i) / Math.Pow(i - 3, 5);
+        double prod = 1;
+        for (int n = i; n <= 17; n++)
+        {
+            if (n == 12) continue;
+            prod *= (Math.Pow(n, 3) - 8) / (n - 12);
+        }
+        W += term * prod;
+    }
+    Console.WriteLine($"W={W:E2}");
+}
+catch (Exception e)
+{
+    Console.WriteLine(e.Message);
+}
