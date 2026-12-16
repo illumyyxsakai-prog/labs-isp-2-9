@@ -1,0 +1,85 @@
+Console.Write("Введите фамилию руководителя:");
+string fio = Console.ReadLine()!;
+Console.Write("Введите самооценку:");
+int se = int.Parse(Console.ReadLine()!);
+Console.Write("Введите оценку другими:");
+int oe = int.Parse(Console.ReadLine()!);
+Leader leader = new Leader(fio, se, oe);
+Console.WriteLine(leader);
+
+Console.Write("Введите фамилию руководителя:");
+fio = Console.ReadLine()!;
+Console.Write("Введите самооценку:");
+se = int.Parse(Console.ReadLine()!);
+Console.Write("Введите оценку другими:");
+oe = int.Parse(Console.ReadLine()!);
+Console.Write("Введите оценку потомками:");
+int p = int.Parse(Console.ReadLine()!);
+LeaderWithDescendants lwd = new LeaderWithDescendants(fio, se, oe, p);
+Console.WriteLine(lwd);
+
+class Leader
+{
+    public string? FIO { get; set; }
+    private int samoocenka;
+    public int samoocenka
+    {
+        get { return samoocenka; }
+        set
+        {
+            if (value > 0) samoocenka = value;
+        }
+    }
+    private int otherocenka;
+    public int otherocenka
+    {
+        get { return otherocenka; }
+        set
+        {
+            if (value >= 0) otherocenka = value;
+        }
+    }
+    public Leader(string fio, int _samoocenka, int _otherocenka)
+    {
+        FIO = fio;
+        samoocenka = _samoocenka;
+        otherocenka = _otherocenka;
+    }
+    protected virtual double Effect()
+    {
+        return (double)otherocenka / samoocenka;
+    }
+    public override string? ToString()
+    {
+        return $"Фамилия:{FIO}, самооценка:{samoocenka}," +
+            $" оценка другими:{otherocenka}, эффективность {Effect():F2}";
+    }
+}
+
+class LeaderWithDescendants : Leader
+{
+    private int descendantsScore;
+    public int DescendantsScore
+    {
+        get { return descendantsScore; }
+        set
+        {
+            if (value >= 0) descendantsScore = value;
+        }
+    }
+    public LeaderWithDescendants(string fio, int _samoocenka,
+        int _otherocenka, int _descendantsScore) :
+        base(fio, _samoocenka, _otherocenka)
+    {
+        DescendantsScore = _descendantsScore;
+    }
+    public override string? ToString()
+    {
+        return $"Фамилия:{FIO}, самооценка:{samoocenka}," +
+            $" оценка другими:{otherocenka}, эффективность {Effect():F2}";
+    }
+    protected override double Effect()
+    {
+        return 0.3 * base.Effect() + 0.7 * DescendantsScore;
+    }
+}
