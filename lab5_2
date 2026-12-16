@@ -1,4 +1,4 @@
 Console.WriteLine("Введите строку:");
-string text = Console.ReadLine()!;
+string text = Console.ReadLine();
 text = text + "«»";
 Console.WriteLine(text);
