@@ -1,0 +1,33 @@
+Random rnd = new Random();
+int[,] mas = new int[5, 4];
+for (int i = 0; i < mas.GetLength(0); i++)
+{
+    for (int j = 0; j < mas.GetLength(1); j++)
+    {
+        mas[i, j] = rnd.Next(1, 10);
+        Console.Write($"{mas[i, j]} ");
+    }
+    Console.WriteLine();
+}
+Console.WriteLine();
+int last = mas.GetLength(1) - 1;
+for (int j = 0; j < mas.GetLength(0) - 1; j++)
+{
+    for (int k = j + 1; k < mas.GetLength(0); k++)
+    {
+        if (mas[j, last] < mas[k, last])
+        {
+            int temp = mas[j, last];
+            mas[j, last] = mas[k, last];
+            mas[k, last] = temp;
+        }
+    }
+}
+for (int i = 0; i < mas.GetLength(0); i++)
+{
+    for (int j = 0; j < mas.GetLength(1); j++)
+    {
+        Console.Write($"{mas[i, j]} ");
+    }
+    Console.WriteLine();
+}
