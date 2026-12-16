@@ -1,0 +1,20 @@
+try
+{
+    Console.Write("Введите время разговора t (0-24): ");
+    double t = double.Parse(Console.ReadLine());
+    Console.Write("Введите длительность dt (мин): ");
+    double dt = double.Parse(Console.ReadLine());
+    Console.Write("Введите стоимость минуты s: ");
+    double s = double.Parse(Console.ReadLine());
+    Console.Write("Введите день недели d (1-7): ");
+    int d = int.Parse(Console.ReadLine());
+
+    double cost = dt * s;
+    if (t >= 22 || t < 8) cost = cost * 0.8;
+    if (d == 6 || d == 7) cost = cost * 0.9;
+    Console.WriteLine($"cost={cost:F2}");
+}
+catch (Exception e)
+{
+    Console.WriteLine(e.Message);
+}
