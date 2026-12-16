@@ -1,14 +1,8 @@
-﻿using System;
-
-Console.Write("Введите количество компьютеров:");
-int n = int.Parse(Console.ReadLine());
-
-Comp[] comps = new Comp[n];
-
+Comp[] comps = new Comp[5];
 for (int i = 0; i < comps.Length; i++)
 {
     Console.Write("Введите название компьютера:");
-    comps[i].name = Console.ReadLine()!;
+    comps[i].name = Console.ReadLine());
     Console.Write("Введите частоту:");
     comps[i].frequency = int.Parse(Console.ReadLine());
     Console.Write("Введите память:");
@@ -19,19 +13,18 @@ for (int i = 0; i < comps.Length; i++)
     else comps[i].DVD = false;
     Console.Write("Введите цену:");
     comps[i].price = decimal.Parse(Console.ReadLine());
-    Console.Write("Введите дату:");
+    Console.WriteLine("Введите дату:");
     comps[i].db = DateTime.Parse(Console.ReadLine());
 }
-
 int count = 0;
-
 for (int i = 0; i < comps.Length; i++)
 {
-    if (comps[i].memory > 10) comps[i].Print();
-    else Console.WriteLine(comps[i].name + " - память <= 10");
-    count++;
+    if (comps[i].memory > 10)
+    {
+        comps[i].Print();
+        count++;
+    }
 }
-
 Console.WriteLine("Количество: " + count);
 
 struct Comp
@@ -42,14 +35,8 @@ struct Comp
     public bool DVD;
     public decimal price;
     public DateTime db;
-
     public void Print()
     {
-        Console.WriteLine("Название: " + name);
-        Console.WriteLine("Частота: " + frequency);
-        Console.WriteLine("ОЗУ: " + memory);
-        Console.WriteLine("DVD ROM: " + (DVD ? "Да" : "Нет"));
-        Console.WriteLine("Стоимость: " + price);
-        Console.WriteLine("Дата: " + db.ToString("dd.MM.yyyy"));
+        Console.WriteLine($"Название:{name}, частота:{frequency}, память {memory}, {((DVD)?"DVD":"")}, цена:{price}, дата:{db.ToString("dd.MM.yyyy")}");
     }
 }
