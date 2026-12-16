@@ -1,0 +1,52 @@
+Console.Write("Введите x1:");
+double x1 = double.Parse(Console.ReadLine()!);
+Console.Write("Введите y1:");
+double y1 = double.Parse(Console.ReadLine()!);
+Console.Write("Введите x2:");
+double x2 = double.Parse(Console.ReadLine()!);
+Console.Write("Введите y2:");
+double y2 = double.Parse(Console.ReadLine()!);
+Point point = new Point(x1, y1);
+point.Print();
+Point2 point2 = new Point2(x1, y1, x2, y2);
+Console.WriteLine($"Точка 2: ({point2.X2}; {point2.Y2})");
+Console.WriteLine($"Расстояние: {point2.Distance():F2}");
+
+class Point
+{
+    private double _x;
+    private double _y;
+    public double X
+    {
+        get { return _x; }
+        set { _x = value; }
+    }
+    public double Y
+    {
+        get { return _y; }
+        set { _y = value; }
+    }
+    public Point(double _x, double _y)
+    {
+        X = _x;
+        Y = _y;
+    }
+    public void Print()
+    {
+        Console.WriteLine($"Точка 1: ({X}; {Y})");
+    }
+}
+class Point2 : Point
+{
+    public double X2 { get; set; }
+    public double Y2 { get; set; }
+    public Point2(double _x, double _y, double _x2, double _y2) : base(_x, _y)
+    {
+        X2 = _x2;
+        Y2 = _y2;
+    }
+    public double Distance()
+    {
+        return Math.Sqrt((X2 - X) * (X2 - X) + (Y2 - Y) * (Y2 - Y));
+    }
+}
